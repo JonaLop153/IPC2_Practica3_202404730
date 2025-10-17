@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "nombre": "Caja de plástico",
+        "categoria": "cajas de plástico",
+        "descripcion": "Una caja resistente y duradera",
+        "precio": 12.0,
+        "cantidad_en_stock": 500,
+        "fecha_vencimiento": ""
+    },
+    {
+        "id": 3,
+        "nombre": "Vasos desechables",
+        "categoria": "vasos",
+        "descripcion": "Vasos de plástico para bebidas frías",
+        "precio": 8.0,
+        "cantidad_en_stock": 200,
+        "fecha_vencimiento": "12/12/2025"
+    }
+]

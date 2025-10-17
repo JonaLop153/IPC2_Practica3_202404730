@@ -1,0 +1,62 @@
+<!-- productos/templates/productos/list.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Productos</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .actions a { margin-right: 10px; color: blue; text-decoration: none; }
+        .actions a:hover { text-decoration: underline; }
+        .btn { padding: 5px 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 3px; }
+        .btn:hover { background-color: #0056b3; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1> Inventario de Productos</h1>
+    <a href="{% url 'crear_producto' %}" class="btn"> Crear Nuevo Producto</a>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if productos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Fecha Vencimiento</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.id }}</td>
+                    <td>{{ producto.nombre }}</td>
+                    <td>{{ producto.categoria }}</td>
+                    <td>${{ producto.precio }}</td>
+                    <td>{{ producto.cantidad_en_stock }}</td>
+                    <td>{{ producto.fecha_vencimiento }}</td>
+                    <td class="actions">
+                        <a href="{% url 'detalle_producto' producto.id %}">Ver</a>
+                        <a href="{% url 'actualizar_producto' producto.id %}">Editar</a>
+                        <a href="{% url 'eliminar_producto' producto.id %}" onclick="return confirm('¿Estás seguro de eliminar este producto?')">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay productos registrados.</p>
+    {% endif %}
+</body>
+</html>
